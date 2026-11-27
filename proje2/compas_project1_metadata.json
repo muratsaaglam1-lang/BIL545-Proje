@@ -1,0 +1,23 @@
+{
+  "student": "Murat Sağlam",
+  "student_no": "264327008",
+  "topic": "9.16 COMPAS",
+  "target": "two_year_recid",
+  "features": [
+    "age",
+    "juv_fel_count",
+    "juv_misd_count",
+    "juv_other_count",
+    "priors_count",
+    "c_charge_degree",
+    "c_charge_desc"
+  ],
+  "protected_attributes": [
+    "race",
+    "sex",
+    "age_cat"
+  ],
+  "selected_model": "Gradient Boosting",
+  "seed": 264327008,
+  "warning": "two_year_recid is a proxy for rearrest, not crime commission."
+}
