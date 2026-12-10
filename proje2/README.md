@@ -98,7 +98,7 @@ Bu değerler tek bir sabit holdout bölmesine aittir; Proje 1'deki tekrarlı ça
 ### 6.3 Aykırı gözlem
 
 - Isolation Forest ve LOF aykırılık puanı sıralamaları arasındaki Spearman korelasyonu **0.4269** (p ≈ **7.10 × 10⁻²⁷²**) olarak hesaplanmıştır. İki yöntem arasında pozitif fakat tam olmayan bir sıralama ilişkisi vardır.
-- Tüm veri üzerindeki en yüksek Isolation Forest skoruna sahip 20 gözlemin hedef dağılımında `two_year_recid=1` oranı %95'tir.
+- Tüm veri üzerindeki en yüksek Isolation Forest skoruna sahip 20 gözlemin hedef dağılımında `two_year_recid=1` oranı %95'tir. Bu kayıtların ortalama yaşı 29,8, ortalama `priors_count` değeri 18,9 ve en yüksek `priors_count` değeri 37'dir. Bu özellikler istatistiksel olarak uç bir profili gösterir; ancak özgün kayıt/provenans doğrulaması yapılmadığından kayıtların kesinlikle hatasız veya geçerli olduğu söylenemez.
 - Model etkisi deneyi için aykırılık tespiti yalnızca eğitim bölümünde yapılmış; eğitimdeki en aykırı 20 kayıt çıkarıldıktan sonra model yeniden eğitilmiş ve aynı 1.235 gözlemli test kümesinde karşılaştırılmıştır.
 
 | Modelleme koşulu | Balanced Accuracy | F1 | ROC AUC |
@@ -106,7 +106,7 @@ Bu değerler tek bir sabit holdout bölmesine aittir; Proje 1'deki tekrarlı ça
 | Tam eğitim verisi | 0.6753 | 0.6302 | 0.7340 |
 | Eğitimden en aykırı 20 kayıt çıkarıldı | 0.6726 | 0.6263 | 0.7337 |
 
-Bu deneyde aykırı 20 kaydı eğitimden çıkarmak performans artışı sağlamamıştır. Farklar küçüktür ve ayrıca istatistiksel anlamlılık testi yapılmadığından anlamlı bir performans kaybı olduğu ileri sürülmemiştir.
+Bu deneyde aykırı 20 kaydı eğitimden çıkarmak performans artışı sağlamamıştır. Farklar küçüktür ve ayrıca istatistiksel anlamlılık testi yapılmadığından anlamlı bir performans kaybı olduğu ileri sürülmemiştir. Bu 20 kaydın kaynak sistemdeki doğruluğu veya veri giriş hatası olup olmadığı bağımsız olarak doğrulanmamıştır; aykırılık puanı hata etiketi değildir ve otomatik silme gerekçesi olarak kullanılmamalıdır.
 
 ### 6.4 Alt grup analizi ve adillik
 
@@ -179,9 +179,13 @@ Küçük örneklemli gruplar için (özellikle Native American `n=11` ve Asian `
 
 ## 8. Katkı Beyanı
 
-**Murat Sağlam (264327008):** Proje 1 çıktılarının devralınması ve kontrolü; kümeleme değişkenlerinin hazırlanması; Hopkins istatistiği, dirsek ve küme kararlılığı analizleri; DBSCAN ve OPTICS karşılaştırmaları; Isolation Forest ve LOF ile aykırı gözlem analizi; model etkisi deneyi; alt grup/adillik değerlendirmesi; 5 katlı × 3 tekrarlı OOF doğrulaması; model kartı, tez araştırma yönü, yorumlar ve sunum hazırlığı.
+**Murat Sağlam (264327008):** Proje 1 çıktılarının devralınması ve kontrolü; kümeleme değişkenlerinin hazırlanması; Hopkins istatistiği, dirsek ve küme kararlılığı analizleri; DBSCAN ve OPTICS karşılaştırmaları; Isolation Forest ve LOF ile aykırı gözlem analizi; model etkisi deneyi; alt grup/adillik değerlendirmesi; 5 katlı × 3 tekrarlı OOF doğrulaması; model kartı, tez araştırma yönü ve proje dokümantasyonu.
 
-**Çalışma biçimi:** Tek kişilik bireysel proje.
+**Çalışma biçimi:** Tek kişilik bireysel proje; analiz, kodlama, sonuçların yorumlanması ve dokümantasyon Murat Sağlam tarafından yürütülmüştür.
+
+### Sunum beyanı
+
+Proje sunumunu bireysel olarak Murat Sağlam gerçekleştirecektir. Sunumda problem tanımı ve `two_year_recid` hedefinin vekil niteliği; Proje 1'den devralınan veri/model hattı; kümeleme ve ölçekleme kararları; DBSCAN/OPTICS karşılaştırması; Isolation Forest–LOF bulguları ve aykırı kayıtların model etkisi; Gradient Boosting ile orijinal COMPAS'ın alt grup ölçütleri üzerinden karşılaştırılması; yöntemsel sınırlılıklar ve etik kullanım sınırları ele alınacaktır.
 
 ## 9. Yapay Zekâ Kullanım Beyanı
 
