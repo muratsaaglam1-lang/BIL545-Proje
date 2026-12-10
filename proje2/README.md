@@ -49,8 +49,6 @@ Notebook, Proje 1'de üretilen aşağıdaki üç dosyayı girdi olarak kullanır
 
 Proje 1 aktarımında kullanılan model **Gradient Boosting** olup rastgelelik tohumu `264327008` olarak korunmuştur. Proje 2 notebook'u kaydedilmiş modelin uyumluluğu için `scikit-learn 1.9.1` sürümünü sabitler.
 
-Proje 1 değerlendirmesinde alınan yazılı öğretim üyesi geri bildirimi (şablon ifadelerinin temizlenmesi, çıktıya dayalı yorumların yazılması, sayısal sütunlarda eksik değer olmaması nedeniyle `add_indicator=True` etkisinin not edilmesi, standart sapmaların raporlanması ve tüm hücrelerin çalışma sayaçlarıyla kaydedilmesi) 1. bölümdeki aktarım tablosuna işlenmiş ve defterin tamamında uygulanmıştır.
-
 ## 5. Projenin Çalıştırılması
 
 1. Proje 1 notebook'unu Google Colab'da açın ve yönergelerine göre çalıştırın.
@@ -81,9 +79,18 @@ Bu değerler tek bir sabit holdout bölmesine aittir; Proje 1'deki tekrarlı ça
 
 ### 6.2 Kümeleme
 
+**Ölçekleme etkisi (aynı `k=3`, aynı kategorik kodlama ve aynı rastgelelik tohumu):**
+
+| Kurulum | Silhouette | Küme büyüklükleri |
+|---|---:|---|
+| Sayısal özellikler standartlaştırıldı | 0.3174 | 1.885 / 3.942 / 345 |
+| Sayısal özellikler ham ölçekte bırakıldı | 0.4548 | 1.942 / 1.196 / 3.034 |
+
+İki bölümlemenin Adjusted Rand Index (ARI) uyumu **0.4021** bulunmuştur. Bu, ölçekleme tercihi değiştiğinde aynı kayıtların önemli ölçüde farklı kümelere atanabildiğini gösterir. İki Silhouette değeri farklı uzaklık uzaylarında hesaplandığından ham ölçekteki daha yüksek değer tek başına daha iyi kümelenme anlamına gelmez. Yaş ve `priors_count` gibi geniş aralıklı değişkenlerin ham ölçekte mesafeyi baskılamasını önlemek için nihai K-Means çözümünde standartlaştırılmış uzay kullanılmıştır.
+
 - Hopkins istatistiği yalnızca sayısal alt uzayda **0.9967** olarak hesaplanmıştır. Ayrık sayım değişkenleri ve sürekli aralıktan üretilen referans noktaları sonucu etkileyebileceğinden bu değer tek başına doğal kümelerin kanıtı sayılmamıştır.
 - Dirsek grafiği keskin ve tartışmasız bir küme sayısı göstermemiştir.
-- Bootstrap küme kararlılığında en yüksek ARI ortalaması **k=3 için 0.9643 ± 0.0191** (Silhouette: 0.3174) olarak elde edilmiştir. En yüksek Silhouette değeri **k=2 için 0.5489** olmuş, ancak `k=2` çözümü en düşük ve en oynak kararlılığı (`0.7570 ± 0.1972`) vermiştir (`k≥3` içinde en yüksek Silhouette değeri ise `k=8` için `0.3783`'tür). Kararlılık ve ayrışma ölçütleri farklı adayları öne çıkardığı için başlangıç çözümü olarak `k=3` seçilmiştir.
+- Bootstrap küme kararlılığında en yüksek ARI ortalaması **k=3 için 0.9643 ± 0.0191** olarak elde edilmiştir. En yüksek Silhouette değeri ise **k=8 için 0.3783** olmuştur. Kararlılık ve ayrışma ölçütleri farklı adayları öne çıkardığı için başlangıç çözümü olarak k=3 seçilmiştir.
 - K-Means üç kümede sırasıyla **1.885, 3.942 ve 345** gözlem oluşturmuştur. Küme 0'ın ortalama yaşı 49.23, Küme 1'in 28.13, Küme 2'nin 27.35'tir. Ortalama `priors_count` değerleri sırasıyla 4.60, 2.11 ve 8.83; `two_year_recid` ortalamaları ise 0.367, 0.471 ve 0.759'dur.
 - DBSCAN'de `eps=2.0`, `min_samples=20` ayarında 6 küme, 262 gürültü gözlemi (%4.24) ve gürültüsüz gözlemler için 0.3614 Silhouette değeri elde edilmiştir.
 - OPTICS mevcut parametrelerle 7 küme, 2.721 gürültü gözlemi (%44.09) ve -0.0350 Silhouette değeri üretmiştir.
@@ -117,6 +124,48 @@ Orijinal COMPAS skoru da aynı test kümesinde, `decile_score >= 5` eşiğiyle a
 
 Adillik tabloları tek bir bağımsız test bölmesine dayalı betimsel sonuçlardır. Özellikle Asian grubunda yalnızca 7 test gözlemi bulunduğundan bu gruba ait oranlar genellenebilir kabul edilmemelidir. Farklar tek başına nedensellik veya ayrımcılık kanıtı olarak yorumlanmamıştır.
 
+### 6.5 Tekrarlı çapraz doğrulama ve alt grup kararlılığı
+
+Gradient Boosting Pipeline'ı **5 katlı × 3 tekrarlı RepeatedStratifiedKFold** ile yeniden değerlendirilmiştir. Her tekrar için 6.172 gözlemin tamamına out-of-fold tahmin üretilmiş; genel ölçütler üç tekrarın sonuçlarından ortalama ± standart sapma biçiminde hesaplanmıştır.
+
+| Ölçüt | Ortalama ± standart sapma |
+|---|---:|
+| Balanced Accuracy | **0.6810 ± 0.0008** |
+| F1 | **0.6368 ± 0.0013** |
+| ROC AUC | **0.7413 ± 0.0007** |
+
+Bu standart sapma üç tekrarın sonuçları arasındaki değişkenliği gösterir; güven aralığı değildir. 15 fold sonucu birbirinden bağımsız 15 deney gibi ele alınmamıştır.
+
+Tekrarlı OOF tahminleri üzerinden grup bazlı seçim oranı, TPR, FPR, FNR ve PPV değerleri de ortalama ± standart sapma ile özetlenmiştir:
+
+**Irk grupları**
+
+| Grup | n | Selection rate | TPR | FPR | FNR | PPV |
+|---|---:|---:|---:|---:|---:|---:|
+| African-American | 3.175 | 0.515 ± 0.002 | 0.693 ± 0.002 | 0.321 ± 0.005 | 0.307 ± 0.002 | 0.703 ± 0.004 |
+| Asian | 31 | 0.204 ± 0.019 | 0.417 ± 0.072 | 0.130 ± 0.000 | 0.583 ± 0.072 | 0.524 ± 0.041 |
+| Caucasian | 2.103 | 0.292 ± 0.002 | 0.467 ± 0.009 | 0.179 ± 0.002 | 0.533 ± 0.009 | 0.626 ± 0.007 |
+| Hispanic | 509 | 0.272 ± 0.005 | 0.457 ± 0.008 | 0.163 ± 0.008 | 0.543 ± 0.008 | 0.624 ± 0.014 |
+| Native American | 11 | 0.606 ± 0.052 | 0.933 ± 0.115 | 0.333 ± 0.000 | 0.067 ± 0.115 | 0.698 ± 0.027 |
+| Other | 343 | 0.259 ± 0.011 | 0.470 ± 0.012 | 0.139 ± 0.011 | 0.530 ± 0.012 | 0.658 ± 0.011 |
+
+**Cinsiyet grupları**
+
+| Grup | n | Selection rate | TPR | FPR | FNR | PPV |
+|---|---:|---:|---:|---:|---:|---:|
+| Female | 1.175 | 0.282 ± 0.006 | 0.489 ± 0.002 | 0.169 ± 0.010 | 0.511 ± 0.002 | 0.610 ± 0.015 |
+| Male | 4.997 | 0.432 ± 0.002 | 0.620 ± 0.003 | 0.259 ± 0.003 | 0.380 ± 0.003 | 0.688 ± 0.003 |
+
+**Yaş grupları**
+
+| Grup | n | Selection rate | TPR | FPR | FNR | PPV |
+|---|---:|---:|---:|---:|---:|---:|
+| 25–45 | 3.532 | 0.411 ± 0.003 | 0.602 ± 0.004 | 0.244 ± 0.003 | 0.398 ± 0.004 | 0.681 ± 0.002 |
+| Greater than 45 | 1.293 | 0.202 ± 0.005 | 0.394 ± 0.016 | 0.111 ± 0.002 | 0.606 ± 0.016 | 0.625 ± 0.012 |
+| Less than 25 | 1.347 | 0.577 ± 0.006 | 0.710 ± 0.005 | 0.408 ± 0.007 | 0.290 ± 0.005 | 0.689 ± 0.003 |
+
+Küçük örneklemli gruplar için (özellikle Native American `n=11` ve Asian `n=31`) ortalama ± standart sapma verilmiş olsa da oranlar yüksek belirsizlik taşır. Bu OOF tabloları model ve alt grup ölçütlerinin bölme tekrarları arasındaki değişkenliğini destekler; orijinal COMPAS karşılaştırması ve aykırı gözlem etkisi ise aynı kayıtları korumak için sabit holdout üzerinde ayrı tutulmuştur.
+
 ## 7. Sınırlılıklar ve Etik Kullanım
 
 - Veri, Broward County, Florida'daki tarihsel 2013–2014 kayıtlarıyla sınırlıdır; günümüz veya başka bölgeler için doğrudan genellenemez.
@@ -124,19 +173,19 @@ Adillik tabloları tek bir bağımsız test bölmesine dayalı betimsel sonuçla
 - Kümeleme sonuçları seçilen özelliklere, ölçekleme ve algoritma parametrelerine duyarlıdır. Hopkins değeri yalnızca sayısal alt uzay için raporlanmıştır.
 - OPTICS hesaplamasında sıfıra bölme uyarısı, LOF hesaplamasında ise tekrarlanan uzaklık değerleri uyarısı alınmıştır; bu sonuçlar mevcut parametreler altında dikkatli yorumlanmalıdır.
 - Aykırı gözlem etkisi tek bir sabit test bölmesi üzerinde incelenmiştir.
-- Adillik sonuçları tek bir holdout bölmesine dayanır; güven aralıkları ve farklı veri kümelerinde dış doğrulama gereklidir.
+- Orijinal COMPAS ile aynı-kayıt karşılaştırması tek bir holdout bölmesine dayanır; Gradient Boosting performansı ve alt grup ölçütleri ayrıca 5 katlı × 3 tekrarlı OOF değerlendirmesiyle ortalama ± standart sapma olarak raporlanmıştır. Bu tekrarlar dış doğrulamanın veya güven aralıklarının yerini tutmaz.
 
 **Etik sınır:** Bu çalışma yalnızca ders kapsamında tarihsel veri üzerinde yöntemsel ve akademik inceleme amacı taşır. Gerçek kişiler hakkında risk puanı üretmek, tutuklama, tahliye, ceza veya gözetim kararı vermek için kullanılmamalıdır.
 
 ## 8. Katkı Beyanı
 
-**Murat Sağlam (264327008):** Proje 1 çıktılarının devralınması ve kontrolü; kümeleme değişkenlerinin hazırlanması; Hopkins istatistiği, dirsek ve küme kararlılığı analizleri; DBSCAN ve OPTICS karşılaştırmaları; Isolation Forest ve LOF ile aykırı gözlem analizi; model etkisi deneyi; alt grup/adillik değerlendirmesi; model kartı, tez araştırma yönü, yorumlar ve sunum hazırlığı.
+**Murat Sağlam (264327008):** Proje 1 çıktılarının devralınması ve kontrolü; kümeleme değişkenlerinin hazırlanması; Hopkins istatistiği, dirsek ve küme kararlılığı analizleri; DBSCAN ve OPTICS karşılaştırmaları; Isolation Forest ve LOF ile aykırı gözlem analizi; model etkisi deneyi; alt grup/adillik değerlendirmesi; 5 katlı × 3 tekrarlı OOF doğrulaması; model kartı, tez araştırma yönü, yorumlar ve sunum hazırlığı.
 
 **Çalışma biçimi:** Tek kişilik bireysel proje.
 
 ## 9. Yapay Zekâ Kullanım Beyanı
 
-Bu çalışma hazırlanırken ChatGPT proje yönergesinin çözümlenmesi, analiz akışının planlanması, kod iskeletlerinin hazırlanması ve hata ayıklama desteği amacıyla; Gemini ise teslim öncesi kod–çıktı tutarlılığının denetlenmesi, şablon kalıntılarının temizlenmesi ve yorum metinlerinin akıcılık açısından gözden geçirilmesi amacıyla kullanılmıştır. Notebook hücreleri Google Colab ortamında `scikit-learn 1.9.1` ile baştan sona çalıştırılmış, çıktılar bizzat kontrol edilmiş ve nihai akademik sorumluluk öğrenci tarafından üstlenilmiştir.
+Bu çalışma hazırlanırken ChatGPT proje yönergesinin çözümlenmesi, analiz akışının planlanması, kod iskeletlerinin hazırlanması ve hata ayıklama desteği amacıyla; Gemini ise teslim öncesi kod–çıktı tutarlılığının denetlenmesi, şablon kalıntılarının temizlenmesi ve yorum metinlerinin gözden geçirilmesi amacıyla kullanılmıştır. Notebook hücreleri Google Colab ortamında scikit-learn 1.9.1 ile çalıştırılmış, sayısal çıktılar ve grafikler kontrol edilmiş; nihai akademik sorumluluk öğrenci tarafından üstlenilmiştir.
 
 ## 10. Kaynaklar
 
