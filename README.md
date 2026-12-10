@@ -98,7 +98,16 @@ Bu proje sürecinde ChatGPT, kod ve analiz adımlarının anlaşılması, hata a
 
 Kodların çalıştırılması, elde edilen çıktıların kontrolü ve proje sonuçlarının değerlendirilmesi proje çalışması kapsamında gerçekleştirilmiştir.
 
-## 8. Kaynaklar
+## 8. Proje 2 – Kümeleme, Aykırı Gözlem ve Algoritmik Adillik
+
+Proje 2 notebook'u ve ayrıntılı sonuç özeti `proje2/` klasöründe yer almaktadır.
+
+- [Proje 2 – Colab Notebook](proje2/BIL545_Proje2_COMPAS_Murat_Saglam.ipynb)
+- [Proje 2 – README ve sonuç özeti](proje2/README.md)
+
+Proje 2'de Proje 1'den devralınan Gradient Boosting hattı; kümeleme, aykırı gözlem tespiti ve alt grup/adillik analizleriyle incelenmiştir. Tekrarlı çapraz doğrulama sonuçları, yöntem karşılaştırmaları ve etik sınırlılıklar notebook içinde raporlanmıştır.
+
+## 9. Kaynaklar
 
 1. ProPublica, *Machine Bias: Risk Assessments in Criminal Sentencing*.  
    https://www.propublica.org/article/machine-bias-risk-assessments-in-criminal-sentencing/
