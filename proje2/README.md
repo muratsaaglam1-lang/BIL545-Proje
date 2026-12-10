@@ -49,6 +49,8 @@ Notebook, Proje 1'de üretilen aşağıdaki üç dosyayı girdi olarak kullanır
 
 Proje 1 aktarımında kullanılan model **Gradient Boosting** olup rastgelelik tohumu `264327008` olarak korunmuştur. Proje 2 notebook'u kaydedilmiş modelin uyumluluğu için `scikit-learn 1.9.1` sürümünü sabitler.
 
+Proje 1 değerlendirmesinde alınan yazılı öğretim üyesi geri bildirimi (şablon ifadelerinin temizlenmesi, çıktıya dayalı yorumların yazılması, sayısal sütunlarda eksik değer olmaması nedeniyle `add_indicator=True` etkisinin not edilmesi, standart sapmaların raporlanması ve tüm hücrelerin çalışma sayaçlarıyla kaydedilmesi) 1. bölümdeki aktarım tablosuna işlenmiş ve defterin tamamında uygulanmıştır.
+
 ## 5. Projenin Çalıştırılması
 
 1. Proje 1 notebook'unu Google Colab'da açın ve yönergelerine göre çalıştırın.
@@ -81,7 +83,7 @@ Bu değerler tek bir sabit holdout bölmesine aittir; Proje 1'deki tekrarlı ça
 
 - Hopkins istatistiği yalnızca sayısal alt uzayda **0.9967** olarak hesaplanmıştır. Ayrık sayım değişkenleri ve sürekli aralıktan üretilen referans noktaları sonucu etkileyebileceğinden bu değer tek başına doğal kümelerin kanıtı sayılmamıştır.
 - Dirsek grafiği keskin ve tartışmasız bir küme sayısı göstermemiştir.
-- Bootstrap küme kararlılığında en yüksek ARI ortalaması **k=3 için 0.9643 ± 0.0191** olarak elde edilmiştir. En yüksek Silhouette değeri ise **k=8 için 0.3783** olmuştur. Kararlılık ve ayrışma ölçütleri farklı adayları öne çıkardığı için başlangıç çözümü olarak k=3 seçilmiştir.
+- Bootstrap küme kararlılığında en yüksek ARI ortalaması **k=3 için 0.9643 ± 0.0191** (Silhouette: 0.3174) olarak elde edilmiştir. En yüksek Silhouette değeri **k=2 için 0.5489** olmuş, ancak `k=2` çözümü en düşük ve en oynak kararlılığı (`0.7570 ± 0.1972`) vermiştir (`k≥3` içinde en yüksek Silhouette değeri ise `k=8` için `0.3783`'tür). Kararlılık ve ayrışma ölçütleri farklı adayları öne çıkardığı için başlangıç çözümü olarak `k=3` seçilmiştir.
 - K-Means üç kümede sırasıyla **1.885, 3.942 ve 345** gözlem oluşturmuştur. Küme 0'ın ortalama yaşı 49.23, Küme 1'in 28.13, Küme 2'nin 27.35'tir. Ortalama `priors_count` değerleri sırasıyla 4.60, 2.11 ve 8.83; `two_year_recid` ortalamaları ise 0.367, 0.471 ve 0.759'dur.
 - DBSCAN'de `eps=2.0`, `min_samples=20` ayarında 6 küme, 262 gürültü gözlemi (%4.24) ve gürültüsüz gözlemler için 0.3614 Silhouette değeri elde edilmiştir.
 - OPTICS mevcut parametrelerle 7 küme, 2.721 gürültü gözlemi (%44.09) ve -0.0350 Silhouette değeri üretmiştir.
@@ -134,7 +136,7 @@ Adillik tabloları tek bir bağımsız test bölmesine dayalı betimsel sonuçla
 
 ## 9. Yapay Zekâ Kullanım Beyanı
 
-Bu çalışma hazırlanırken ChatGPT, proje yönergesinin çözümlenmesi, analiz akışının planlanması, kod iskeletlerinin hazırlanması ve hata ayıklama desteği amacıyla kullanılmıştır. Notebook hücreleri Colab ortamında çalıştırılmış, çıktılar kontrol edilmiş ve nihai akademik sorumluluk öğrenci tarafından üstlenilmiştir.
+Bu çalışma hazırlanırken ChatGPT proje yönergesinin çözümlenmesi, analiz akışının planlanması, kod iskeletlerinin hazırlanması ve hata ayıklama desteği amacıyla; Gemini ise teslim öncesi kod–çıktı tutarlılığının denetlenmesi, şablon kalıntılarının temizlenmesi ve yorum metinlerinin akıcılık açısından gözden geçirilmesi amacıyla kullanılmıştır. Notebook hücreleri Google Colab ortamında `scikit-learn 1.9.1` ile baştan sona çalıştırılmış, çıktılar bizzat kontrol edilmiş ve nihai akademik sorumluluk öğrenci tarafından üstlenilmiştir.
 
 ## 10. Kaynaklar
 
