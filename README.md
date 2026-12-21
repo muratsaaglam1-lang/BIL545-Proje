@@ -98,14 +98,25 @@ Bu proje sürecinde ChatGPT, kod ve analiz adımlarının anlaşılması, hata a
 
 Kodların çalıştırılması, elde edilen çıktıların kontrolü ve proje sonuçlarının değerlendirilmesi proje çalışması kapsamında gerçekleştirilmiştir.
 
-## 8. Proje 2 – Kümeleme, Aykırı Gözlem ve Algoritmik Adillik
+## 8. Proje 2 – COMPAS: Kümeleme, Aykırı Gözlem ve Algoritmik Adillik
 
-Proje 2 notebook'u ve ayrıntılı sonuç özeti `proje2/` klasöründe yer almaktadır.
+**Çalışma biçimi:** Murat Sağlam tarafından yürütülen tek kişilik bireysel çalışma. Öğrenci no: 264327008. Ortak bölüm 4.1 ile 4.2 Kümeleme, 4.3 Aykırı gözlem ve 4.4 Alt grup analizi/adillik bölümleri üstlenilmiştir.
 
+**Veri ve lisans:** ProPublica COMPAS Analysis deposundaki `compas-scores-two-years.csv` dosyasından türetilen 6.172 × 13 temiz veri kullanılmıştır. `two_year_recid`, gerçek suç işleme değil iki yıl içinde yeniden tutuklanma kaydının vekilidir. Kaynak depoda veri için ayrı ve açık lisans beyanı bulunmadığından burada ayrıca bir açık kaynak lisansı ileri sürülmemektedir. Veri/aktarım dosyaları depoya eklenmemiştir.
+
+**Verinin temini ve çalıştırma:** Proje 1 notebook'u çalıştırılarak `compas_project1_clean.csv`, `compas_project1_best_model.joblib` ve `compas_project1_metadata.json` oluşturulur. Bu üç dosya Proje 2 Colab notebook'unun yükleme hücresinde seçilir. Notebook `scikit-learn==1.9.1` kullanır ve baştan sona **Çalışma Zamanı → Tümünü çalıştır** ile yürütülür.
+
+**Notebook ve ayrıntılı sonuçlar:**
 - [Proje 2 – Colab Notebook](proje2/BIL545_Proje2_COMPAS_Murat_Saglam.ipynb)
 - [Proje 2 – README ve sonuç özeti](proje2/README.md)
 
-Proje 2'de Proje 1'den devralınan Gradient Boosting hattı; kümeleme, aykırı gözlem tespiti ve alt grup/adillik analizleriyle incelenmiştir. Tekrarlı çapraz doğrulama sonuçları, yöntem karşılaştırmaları ve etik sınırlılıklar notebook içinde raporlanmıştır.
+**Sonuç özeti:** Gradient Boosting'in 5 kat × 3 tekrarlı OOF sonuçları Balanced Accuracy **0.6810 ± 0.0008**, F1 **0.6368 ± 0.0013**, ROC AUC **0.7413 ± 0.0007** olmuştur. Hopkins istatistiği düzgün-rastgele referansın **0.4984 ± 0.0035** ortalamasına karşı **0.9967** bulunmuştur. Isolation Forest–LOF Spearman uyumu **0.4269**, ilk 20 ortak kayıt sayısı **0/20**'dir. Aykırı kayıtları eğitim katından çıkarmanın 5 kat × 3 tekrarlı değerlendirmedeki etkisi ayrıca ortalama ± standart sapma ile raporlanmıştır. Alt grup analizleri ırk, cinsiyet ve yaş grupları için hata ve seçim ölçütlerini içerir.
+
+**Sunum katkısı:** Murat Sağlam sunum videosunda 4.1, 4.2, 4.3 ve 4.4 bölümlerini kendi sesiyle anlatacak; ilgili kod, tablo ve grafikleri ekranda gösterecektir.
+
+**Sunum videosu (Google Drive):** Kayıt tamamlandıktan sonra “Bağlantıya sahip olan herkes görüntüleyebilir” ayarıyla paylaşılan bağlantı buraya eklenecektir.
+
+**Teslim:** Yeni yönergeye göre son teslim, GitHub deposunun `main/proje2/` klasöründeki son commit'tir; STIX'e ayrıca yükleme yapılmaz.
 
 ## 9. Kaynaklar
 
