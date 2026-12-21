@@ -15,6 +15,8 @@ Bu depo, BIL545 Veri Madenciliğinde İleri Konular dersi kapsamında gerçekle�
 | Ders | BIL545 – Veri Madenciliğinde İleri Konular |
 | Üniversite | Üsküdar Üniversitesi |
 
+**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) 
+
 ## 2. Proje 1 – COMPAS Risk Skoru Analizi
 
 ### Proje konusu
@@ -114,9 +116,7 @@ Kodların çalıştırılması, elde edilen çıktıların kontrolü ve proje so
 
 **Sunum katkısı:** Murat Sağlam sunum videosunda 4.1, 4.2, 4.3 ve 4.4 bölümlerini kendi sesiyle anlatacak; ilgili kod, tablo ve grafikleri ekranda gösterecektir.
 
-**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) 
 
-**Teslim:** Yeni yönergeye göre son teslim, GitHub deposunun `main/proje2/` klasöründeki son commit'tir; STIX'e ayrıca yükleme yapılmaz.
 
 ## 9. Kaynaklar
 
