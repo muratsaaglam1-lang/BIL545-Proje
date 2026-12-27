@@ -15,8 +15,6 @@ Bu depo, BIL545 Veri Madenciliğinde İleri Konular dersi kapsamında gerçekle�
 | Ders | BIL545 – Veri Madenciliğinde İleri Konular |
 | Üniversite | Üsküdar Üniversitesi |
 
-**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) 
-
 ## 2. Proje 1 – COMPAS Risk Skoru Analizi
 
 ### Proje konusu
@@ -115,6 +113,8 @@ Kodların çalıştırılması, elde edilen çıktıların kontrolü ve proje so
 **Sonuç özeti:** Gradient Boosting'in 5 kat × 3 tekrarlı OOF sonuçları Balanced Accuracy **0.6810 ± 0.0008**, F1 **0.6368 ± 0.0013**, ROC AUC **0.7413 ± 0.0007** olmuştur. Hopkins istatistiği düzgün-rastgele referansın **0.4984 ± 0.0035** ortalamasına karşı **0.9967** bulunmuştur. Isolation Forest–LOF Spearman uyumu **0.4269**, ilk 20 ortak kayıt sayısı **0/20**'dir. Aykırı kayıtları eğitim katından çıkarmanın 5 kat × 3 tekrarlı değerlendirmedeki etkisi ayrıca ortalama ± standart sapma ile raporlanmıştır. Alt grup analizleri ırk, cinsiyet ve yaş grupları için hata ve seçim ölçütlerini içerir.
 
 **Sunum katkısı:** Murat Sağlam sunum videosunda 4.1, 4.2, 4.3 ve 4.4 bölümlerini kendi sesiyle anlatacak; ilgili kod, tablo ve grafikleri ekranda gösterecektir.
+
+**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) — paylaşım erişimi “Bağlantıya sahip olan herkes görüntüleyebilir” olarak ayarlanmalıdır.
 
 
 
