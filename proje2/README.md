@@ -5,7 +5,7 @@
 
 Bu klasör, **9.16 COMPAS – Yeniden tutuklanma risk skorları** konusu için hazırlanan bireysel Proje 2 çalışmasını içerir.
 
-Sunum videosu (Google Drive): Proje 2 sunum kaydını izle — paylaşım erişimi “Bağlantıya sahip olan herkes görüntüleyebilir” olarak ayarlanmalıdır.
+**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) 
 
 ## 1. Öğrenci bilgileri
 
