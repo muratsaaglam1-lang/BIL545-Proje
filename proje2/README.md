@@ -5,6 +5,9 @@
 
 Bu klasör, **9.16 COMPAS – Yeniden tutuklanma risk skorları** konusu için hazırlanan bireysel Proje 2 çalışmasını içerir.
 
+**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) 
+
+
 ## 1. Öğrenci bilgileri
 
 | Bilgi | Açıklama |
@@ -177,7 +180,6 @@ Model kartı; veri kapsamını, hedef değişkenin vekil niteliğini, alt grup s
 
 **Sunum beyanı:** Murat Sağlam sunum videosunda 4.1, 4.2, 4.3 ve 4.4 bölümlerini kendisi anlatacaktır. İlgili notebook kodu, tablo ve grafikler anlatım sırasında ekranda gösterilecektir.
 
-**Sunum videosu (Google Drive):** [Proje 2 sunum kaydını izle](https://drive.google.com/file/d/1imC4iG7xxSSQYUTO_Sd4U4RhjGcDhcjy/view) — paylaşım erişimi “Bağlantıya sahip olan herkes görüntüleyebilir” olarak ayarlanmalıdır.
 
 ## 8. Yapay zekâ kullanım beyanı
 
